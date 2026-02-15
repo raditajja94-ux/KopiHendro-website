@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kopi Hendro JL Bandar Kalipah Desa Penggalangan</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f3ece7;
+    color:#3e2723;
+}
+
+/* ===== PAGE SYSTEM ===== */
+.page{
+    display:none;
+    min-height:100vh;
+    padding:40px 20px;
+    position:relative;
+}
+
+.page.active{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    animation:fade 0.5s ease;
+}
+
+@keyframes fade{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* ===== SPLASH PAGE ===== */
+#welcome{
+    background: linear-gradient(180deg, #6d4c41 0%, #d7a86e 100%);
+    color: white;
+}
+
+#welcome h1{
+    font-size:40px;
+    font-weight:700;
+}
+
+.btn{
+    margin-top:25px;
+    padding:12px 28px;
+    border-radius:30px;
+    border:none;
+    cursor:pointer;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.btn-primary{
+    background:#d7a86e;
+    color:#3e2723;
+}
+
+.btn-primary:hover{
+    background:#fff;
+}
+
+/* ===== INFO PAGE ===== */
+#info{
+    background:#fff8f2;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    max-width:600px;
+    margin-bottom:20px;
+}
+
+.card h2{
+    margin-bottom:15px;
+}
+
+.link-btn{
+    display:inline-block;
+    margin-top:10px;
+    padding:10px 20px;
+    background:#6d4c41;
+    color:white;
+    border-radius:25px;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.link-btn:hover{
+    background:#3e2723;
+}
+
+/* ===== MENU PAGE ===== */
+#menu{
+    background:#3e2723;
+    color:white;
+}
+
+.menu-container{
+    max-width:600px;
+    width:100%;
+}
+
+.menu-item{
+    background:#5d4037;
+    padding:15px 20px;
+    margin-bottom:15px;
+    border-radius:12px;
+    display:flex;
+    justify-content:space-between;
+    transition:0.3s;
+}
+
+.menu-item:hover{
+    background:#795548;
+}
+
+.back-btn{
+    margin-top:25px;
+    background:#d7a86e;
+    color:#3e2723;
+}
+
+/* ===== FOOTER ===== */
+.footer{
+    margin-top:30px;
+    text-align:center;
+    font-size:14px;
+    opacity:0.8;
+}
+</style>
+</head>
+<body>
+
+<!-- 1️⃣ HALAMAN AWAL -->
+<div id="welcome" class="page active">
+    <h1>Kopi Hendro JL Bandar Kalipah Desa Penggalangan ☕</h1>
+    <p>Tempat Nongkrong Santai & Nyaman</p>
+    <button class="btn btn-primary" onclick="showInfo()">Lihat Selengkapnya</button>
+
+    <div class="footer">
+        Hubungi Pembuat Website <b>+62 831-7290-4189</b>
+    </div>
+</div>
+
+<!-- 2️⃣ HALAMAN INFO -->
+<div id="info" class="page">
+    <div class="card">
+        <h2>Tentang Kami</h2>
+        <p>
+            Tempat nongkrong nyaman di Kota Tebing Syahbandar.
+            JL Bandar Kalipah Desa Penggalangan.
+            Cocok untuk santai dan menikmati kopi terbaik.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Lokasi</h2>
+        <p>Jl. Bandar Kalipah, Depan MIN Desa Penggalan</p>
+        <a class="link-btn" href="https://maps.app.goo.gl/P2UeRXyWiGehE6bSA" target="_blank">Google Maps</a>
+    </div>
+
+    <div class="card">
+        <h2>Instagram</h2>
+        <p>@firman_ajja71</p>
+        <a class="link-btn" href="https://instagram.com/firman_ajja71" target="_blank">Kunjungi IG</a>
+    </div>
+
+    <div class="card">
+        <h2>Hubungi</h2>
+        <a class="link-btn" href="https://wa.me/62895405572213" target="_blank">Chat WhatsApp</a>
+    </div>
+
+    <button class="btn btn-primary" onclick="showMenu()">Lihat Menu</button>
+
+    <div class="footer">
+        Hubungi Pembuat Website <b>+62 831-7290-4189</b>
+    </div>
+</div>
+
+<!-- 3️⃣ HALAMAN MENU -->
+<div id="menu" class="page">
+    <div class="menu-container">
+        <h2 style="margin-bottom:20px;">Menu Kopi ☕</h2>
+
+        <div class="menu-item">
+            <span>Americano</span>
+            <span>Rp 10.000</span>
+        </div>
+
+        <div class="menu-item">
+            <span>Kopi Sanger</span>
+            <span>Rp 12.000</span>
+        </div>
+
+        <div class="menu-item">
+            <span>Gula Aren</span>
+            <span>Rp 12.000</span>
+        </div>
+
+        <button class="btn back-btn" onclick="showInfo()">Kembali</button>
+    </div>
+
+    <div class="footer">
+        Hubungi Pembuat Website <b>+62 831-7290-4189</b>
+    </div>
+</div>
+
+<script>
+function showInfo(){
+    document.getElementById("welcome").classList.remove("active");
+    document.getElementById("menu").classList.remove("active");
+    document.getElementById("info").classList.add("active");
+}
+
+function showMenu(){
+    document.getElementById("info").classList.remove("active");
+    document.getElementById("menu").classList.add("active");
+}
+</script>
+
+</body>
+</html>
